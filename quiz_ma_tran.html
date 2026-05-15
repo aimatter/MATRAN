@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Ma Trận</title>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:Arial;padding:20px;background:#f5f5f5}
+.question{background:white;padding:15px;margin:15px;border-radius:10px}
+.option{padding:10px;margin:5px;border:1px solid #ccc;border-radius:6px;cursor:pointer}
+.correct{background:#b7f5b7}
+.wrong{background:#ffb3b3}
+.explain{display:none;margin-top:10px;background:#eef;padding:10px}
+#score{position:sticky;top:0;background:#222;color:white;padding:10px}
+</style>
+</head>
+<body>
+<div id="score">Điểm: 0/15</div>
+<div id="quiz"></div>
+
+<script>
+const questions=[
+{q:"Ma trận $A=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$ có kích thước?",o:["1x4","2x2","2x4","4x1"],a:1,e:"Có 2 hàng và 2 cột."},
+{q:"Ma trận nào là ma trận hàng?",o:["1x3","3x1","2x2","4x4"],a:0,e:"Ma trận hàng có đúng 1 hàng."},
+{q:"Tổng số phần tử của ma trận 2x3?",o:["5","6","7","8"],a:1,e:"2×3=6 phần tử."},
+{q:"$I_2$ là?",o:["Ma trận không","Ma trận đơn vị cấp 2","Ma trận vuông cấp 3","Ma trận nghịch đảo"],a:1,e:"I₂ có đường chéo chính bằng 1."},
+{q:"$A+B$ xác định khi?",o:["Cùng số hàng","Cùng số cột","Cùng kích thước","Đều vuông"],a:2,e:"Hai ma trận phải cùng kích thước."},
+{q:"$2\times\begin{bmatrix}1&2\\3&4\end{bmatrix}$ phần tử đầu tiên?",o:["1","2","3","4"],a:1,e:"2×1=2."},
+{q:"Định thức của $\begin{bmatrix}1&2\\3&4\end{bmatrix}$ ?",o:["-2","2","10","5"],a:0,e:"1×4−2×3=-2"},
+{q:"Ma trận vuông là?",o:["Số hàng=số cột","Hàng>cột","Cột>hàng","Không xác định"],a:0,e:"Định nghĩa ma trận vuông."},
+{q:"$A\times B$ xác định khi?",o:["Cột A = hàng B","Hàng A=cột B","Cùng kích thước","Vuông"],a:0,e:"Điều kiện nhân ma trận."},
+{q:"$A+0=$?",o:["0","A","I","2A"],a:1,e:"Ma trận không là phần tử trung hòa."},
+{q:"$AI=$?",o:["0","I","A","A²"],a:2,e:"I là ma trận đơn vị."},
+{q:"$A^T$ là?",o:["Định thức","Nghịch đảo","Chuyển vị","Không"],a:2,e:"Aᵀ là ma trận chuyển vị."},
+{q:"Ma trận nghịch đảo tồn tại khi?",o:["det(A)=0","det(A)≠0","A bất kỳ","A có số chẵn hàng"],a:1,e:"Định thức khác 0."},
+{q:"Ma trận nào có tất cả phần tử bằng 0?",o:["Đơn vị","Không","Vuông","Hàng"],a:1,e:"Định nghĩa ma trận không."},
+{q:"$\begin{bmatrix}1&0\\0&1\end{bmatrix}$ là?",o:["Ma trận hàng","Ma trận cột","Ma trận đơn vị","Ma trận không"],a:2,e:"Đây là I₂."}
+];
+
+let score=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach((x,i)=>{
+ let div=document.createElement("div");
+ div.className="question";
+ let html=`<h3>Câu ${i+1}: ${x.q}</h3>`;
+ x.o.forEach((op,j)=>{
+ html+=`<div class='option' onclick='check(this,${i},${j})'>${String.fromCharCode(65+j)}. ${op}</div>`;
+ });
+ html+=`<div class='explain' id='exp${i}'></div>`;
+ div.innerHTML=html;
+ quiz.appendChild(div);
+});
+
+function check(el,i,j){
+ let q=questions[i];
+ let parent=el.parentNode;
+ if(parent.dataset.done) return;
+ parent.dataset.done=1;
+
+ let opts=parent.querySelectorAll(".option");
+ if(j===q.a){
+   el.classList.add("correct");
+   score++;
+ }else{
+   el.classList.add("wrong");
+   opts[q.a].classList.add("correct");
+ }
+
+ document.getElementById("score").innerText=`Điểm: ${score}/15`;
+ let ex=document.getElementById("exp"+i);
+ ex.style.display="block";
+ ex.innerHTML="<b>Đáp án đúng:</b> "+String.fromCharCode(65+q.a)+"<br><b>Giải thích:</b> "+q.e;
+ MathJax.typesetPromise();
+}
+</script>
+</body>
+</html>
